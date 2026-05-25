@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>声悬浮粒子操控游戏</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🔊 声悬浮粒子操控游戏</h1>
+    
+    <div class="game-wrapper">
+      <div class="canvas-container">
+        <canvas id="gameCanvas" width="800" height="700"></canvas>
+      </div>
+      
+      <div class="controls-panel">
+        <h2>🎛️ 换能器控制</h2>
+        
+        <div class="control-group">
+          <label>选择换能器</label>
+          <select id="transducerSelect"></select>
+        </div>
+        
+        <div class="control-group">
+          <label>振幅 (Amplitude)</label>
+          <input type="range" id="amplitude" min="0" max="1" step="0.01" value="1">
+          <div class="value-display" id="amplitudeValue">1.00</div>
+        </div>
+        
+        <div class="control-group">
+          <label>相位 (Phase)</label>
+          <input type="range" id="phase" min="-12.566" max="12.566" step="0.01" value="0">
+          <div class="value-display" id="phaseValue">0.00</div>
+          <div class="value-display-normalized" id="phaseDisplayNormalized">0.00 rad (0.0°)</div>
+        </div>
+        
+        <div class="control-group preset-panel">
+          <label>💾 预设管理</label>
+          <div class="preset-buttons">
+            <button id="savePreset" class="btn btn-primary">保存当前配置</button>
+            <button id="loadPreset" class="btn btn-secondary">加载预设</button>
+          </div>
+          <div id="presetList" class="preset-list"></div>
+        </div>
+        
+        <div class="status-panel">
+          <h2>📊 状态信息</h2>
+          
+          <div class="status-item">
+            <span class="status-label">粒子状态:</span>
+            <span class="status-value status" id="stabilityStatus">计算中...</span>
+          </div>
+          
+          <div class="status-item">
+            <span class="status-label">到目标距离:</span>
+            <span class="status-value" id="distanceStatus">-- mm</span>
+          </div>
+          
+          <div class="status-item">
+            <span class="status-label">帧率:</span>
+            <span class="status-value" id="fpsStatus">-- FPS</span>
+          </div>
+          
+          <div class="status-item">
+            <span class="status-label">缓存命中:</span>
+            <span class="status-value" id="cacheStatus">-- %</span>
+          </div>
+        </div>
+          
+          <div class="status-item">
+            <span class="status-label">缓存命中率:</span>
+            <span class="status-value" id="cacheStatus">-- %</span>
+          </div>
+        </div>
+        
+        <div class="info-box">
+          <h3>🎯 游戏目标</h3>
+          <p>通过调节各个换能器的振幅和相位，操控声压场，将红色粒子移动到绿色目标位置。</p>
+          <p>粒子会受到重力影响，需要精确调节才能保持稳定悬浮。</p>
+        </div>
+        
+        <div class="hint">
+          <p>💡 提示：点击画布上的换能器可以快速选中。蓝色区域为稳定区域，红色区域为不稳定区域。换能器上的白色短线表示相位方向。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/physics.js"></script>
+  <script src="js/adaptive_field.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
